@@ -130,24 +130,12 @@ Como se puede observar en la figura 16 y 17, la hora marcada por la primera tran
 
 ##### Fig 18. Gráfica de transacciones.
 
+![image](https://github.com/user-attachments/assets/f430a7e6-9b87-42a6-b82c-67257d3a68b5)
+
+##### Fig 19. Gráfica de uso de memoria usada por las transacciones.
+
 Gracias a la anterior gráfica se evidencian las transacciones realizadas en la aplicación por los hilos, si bien con transacciones con montos de a 5, se deberían presentar 2000 transacciones para pasar 10000 pesos de una cuenta a otra, se están observando casi 3000, pero esto se debe a que se iban realizando más pruebas sobre la base y la ejecución de los hilos al término de una transacción entera. Por otro lado cabe recalcar que las métricas indican un 0% de errores en las transacciones realizadas, demostrando así una buena gestión en la concurrencia.
 
 ## Conclusiones
 
 Esta actividad presenta una implementación efectiva de concurrencia utilizando 30 hilos simultáneos para realizar transacciones entre 2 cuentas. Gracias al uso de bloqueos por cuenta con Lock y una configuración apropiada de Hikari en el "properties" para el manejo del pool de conexiones, se garantiza una correcta ejecución de las transacciones con los hilos. Las gráficas y las métricas realizadas en newrelic respaldan la eficiencia del sistema, mostrando un uso estable de recursos y un 0% de errores, lo que valida la correcta gestión de concurrencia en el sistema.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
