@@ -46,12 +46,26 @@ Como se puede observar en la figura 4 y 5, la relación de las tablas está estr
 
 ### Manejo de concurrencia
 
-Para evitar que dos operaciones accedan de forma simultánea a las mismas cuentas en la base de datos, este componente implementa un sistema de bloqueo por cuenta. Antes de realizar una transferencia, este sistema se asegura de que ningún otro hilo pueda modificar las cuentas involucradas en ese momento. Esto se logra utilizando un Hashmap que asocia un Lock a un id de la tabla de cuenta, este Lock tiene como función asegurar que solo un hilo pueda modificar esa cuenta en un momento determinado. De esta manera, si varias solicitudes intentan acceder a la misma cuenta simultánea, el sistema las organiza para que cada una espere su turno, evitando así errores de solicitudes incompletas.
-
-Con este mecanismo, por ejemplo, si dos transferencias quieren usar la misma cuenta al mismo tiempo, una de ellas deberá esperar hasta que la otra haya finalizado. De esta manera, se evita que se resten o sumen montos incorrectamente, garantizando la integridad de los datos.
+Para evitar que dos operaciones accedan de forma simultánea a las mismas cuentas en la base de datos, este componente implementa un sistema de bloqueo por cuenta. Antes de realizar una transferencia, este sistema se asegura de que ningún otro hilo pueda modificar las cuentas involucradas en ese momento. Esto se logra utilizando un Hashmap que asocia un Lock a un id de la tabla de cuenta, este Lock tiene como función asegurar que solo un hilo pueda modificar esa cuenta en un momento determinado. De esta manera, si varias solicitudes intentan acceder a la misma cuenta simultánea, el sistema las organiza para que cada una espere su turno, evitando así errores de solicitudes incompletas. Cabe destacar que a cada cuenta involucrada en la operación se le asigna un Lock. Gracias a esta estructura, previo a la ejecución de cualquier acción sobre una cuenta, el sistema obtiene y asegura su Lock. Esto garantiza que las operaciones se ejecuten de manera segura, evitando conflictos o modificaciones simultáneas que puedan comprometer la integridad de los datos.
 
 
+![image](https://github.com/user-attachments/assets/1211c738-09c1-464f-9ea2-1aade258f8c1)
 
+##### Fig 8. Componente Transferencia Worker
+
+## Configuración de Hikari
+
+![image](https://github.com/user-attachments/assets/8592198d-b0f1-4381-bec3-c6c80019333f)
+
+##### Fig 9. Archivo "properties" 
+
+* **maximum-pool-size=30: ** Permite hasta 30 conexiones simultáneas a la base de datos.
+
+* **connection-timeout=30000** Espera 30 segundos máximo al solicitar una conexión.
+
+* **keepalive-time=15000: ** Envía una "señal de vida" periódica a la base de datos cada 15 segundos para mantener activas las conexiones del pool.
+
+Las configuraciones descritas anteriormente resumen la configuración realizada en Hikari para encontrar la configuración óptima para la ejecución de las transacciones con los 30 hilos.
 
 
 
