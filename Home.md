@@ -34,7 +34,27 @@ En primer lugar, se definen las entidades de Cuenta y Transacción
 
 ##### Fig 5. Entidad transacción
 
-Como se puede observar en la figura 4 y 5, la relación de las tablas está estructurada de forma que cada cuenta tiene muchas transacciones, tanto en origen como destino.
+Como se puede observar en la figura 4 y 5, la relación de las tablas está estructurada de forma que cada cuenta tiene muchas transacciones, tanto en origen como destino. En la figura 6, se puede observar el uso del bloqueo pesimista de escritura, lo cual significa que cuando una cuenta es consultada, ninguna otra transacción puede leerla ni modificarla hasta que esta transacción termine, por otro lado, se define un timeout de espera para el bloqueo, que en este caso son 500 milisegundos o medio segundo de tiempo de espera para obtener el bloqueo antes de fallar. Finalmente, se consulta a nivel de JPA los datos por su id, esto con el fin de manejar las direcciones de origen y destino de las transacciones.
+
+![image](https://github.com/user-attachments/assets/ce96a5e8-ac56-4547-9f1f-03c79c69b1a5)
+
+##### Fig 6. Repositorio de cuenta.
+
+![image](https://github.com/user-attachments/assets/4dcc9d6c-19a0-4839-b308-c379010567b7)
+
+##### Fig 7. Captura de TransferenciaWorker
+
+### Manejo de concurrencia
+
+Para evitar que dos operaciones accedan de forma simultánea a las mismas cuentas en la base de datos, este componente implementa un sistema de bloqueo por cuenta. Antes de realizar una transferencia, este sistema se asegura de que ningún otro hilo pueda modificar las cuentas involucradas en ese momento. Esto se logra utilizando un Hashmap que asocia un Lock a un id de la tabla de cuenta, este Lock tiene como función asegurar que solo un hilo pueda modificar esa cuenta en un momento determinado. De esta manera, si varias solicitudes intentan acceder a la misma cuenta simultánea, el sistema las organiza para que cada una espere su turno, evitando así errores de solicitudes incompletas.
+
+Con este mecanismo, por ejemplo, si dos transferencias quieren usar la misma cuenta al mismo tiempo, una de ellas deberá esperar hasta que la otra haya finalizado. De esta manera, se evita que se resten o sumen montos incorrectamente, garantizando la integridad de los datos.
+
+
+
+
+
+
 
 
 
