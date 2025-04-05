@@ -105,7 +105,7 @@ Podemos ver en New Relic, el uso y consultas de la base de datos, pero podemos v
 
 ##### Fig 14. Gráfica de consumo de tiempo de los hilos.
 
-Teniendo en cuenta que "pool#thread#" representa los 30 hilos de las transacciones, se podría decir que la mayor parte del tiempo a la ejecución de los 30 hilos en paralelo, mientras que otros hilos como el de http-nio-#-Acceptor y el de http-nio-#-exec-# se encargan de aceptar y procesar solicitudes HTTP respectivamente.
+Teniendo en cuenta que "pool#thread#" representa los 30 hilos de las transacciones, se podría decir que la mayor parte del tiempo se dedica a la ejecución de los 30 hilos en paralelo, mientras que otros hilos como el de http-nio-#-Acceptor y el de http-nio-#-exec-# se encargan de aceptar y procesar solicitudes HTTP respectivamente.
 
 A continuación se va a observar la evidencia de la correcta ejecución de los 30 hilos:
 
