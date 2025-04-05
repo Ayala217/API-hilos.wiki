@@ -1,7 +1,9 @@
-# Informe de actividad de hilos
-
 ### Juan Diego Campo
 ### Juan Sebastián Ayala
+
+# Informe de actividad de hilos
+
+
 
 En el presente informe se va a presentar el proceso realizado para ejecutar transacciones de una cuenta a otra a través de 30 hilos concurrentes.
 
